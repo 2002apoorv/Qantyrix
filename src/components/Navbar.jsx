@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, Phone, Mail } from 'lucide-react';
+import { NavLink, Link } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
-export default function Navbar({ onOpenContact }) {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,7 +21,6 @@ export default function Navbar({ onOpenContact }) {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
-    { name: 'Industries', path: '/#industries' },
     { name: 'About Us', path: '/about' },
     { name: 'Founders', path: '/founder' },
     { name: 'Why Us', path: '/why-us' },
@@ -33,14 +31,11 @@ export default function Navbar({ onOpenContact }) {
       <div className="navbar-container">
         {/* Brand Logo */}
         <Link to="/" className="brand-logo" onClick={() => setMobileMenuOpen(false)}>
-          <div className="logo-icon-wrapper">
-            <span className="logo-letter">Q</span>
-            <span className="logo-glow-dot"></span>
-          </div>
-          <div className="logo-text-group">
-            <span className="brand-name">Qantyrix</span>
-            <span className="brand-suffix">TECH LLC</span>
-          </div>
+          <img
+            src="/logo.jpeg"
+            alt="Qantyrix Tech LLC"
+            className="navbar-logo-img"
+          />
         </Link>
 
         {/* Desktop Nav Items */}
@@ -57,23 +52,8 @@ export default function Navbar({ onOpenContact }) {
           ))}
         </nav>
 
-        {/* Action Button */}
+        {/* Mobile Menu Toggle */}
         <div className="nav-actions">
-          <button 
-            className="btn-get-in-touch"
-            onClick={() => {
-              if (onOpenContact) {
-                onOpenContact();
-              } else {
-                navigate('/contact');
-              }
-            }}
-            aria-label="Get in Touch"
-          >
-            <span>Get in Touch</span>
-          </button>
-
-          {/* Mobile Menu Toggle */}
           <button
             className="mobile-toggle-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -99,30 +79,6 @@ export default function Navbar({ onOpenContact }) {
                 {link.name}
               </NavLink>
             ))}
-            <div className="mobile-drawer-actions">
-              <button 
-                className="btn-get-in-touch w-full"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (onOpenContact) {
-                    onOpenContact();
-                  } else {
-                    navigate('/contact');
-                  }
-                }}
-              >
-                <span>Get in Touch</span>
-                <ArrowUpRight size={16} />
-              </button>
-              <div className="mobile-contact-quick">
-                <a href="mailto:akshdashandilya@gmail.com" className="mobile-quick-link">
-                  <Mail size={14} /> akshdashandilya@gmail.com
-                </a>
-                <a href="tel:+19733702024" className="mobile-quick-link">
-                  <Phone size={14} /> +1 (973) 370-2024
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       )}

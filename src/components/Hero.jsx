@@ -13,7 +13,7 @@ import {
   Server
 } from 'lucide-react';
 
-export default function Hero({ onOpenContact }) {
+export default function Hero() {
   const [activeMetricTab, setActiveMetricTab] = useState('monthly');
   const [pipelineHealth, setPipelineHealth] = useState(99.8);
 
@@ -35,31 +35,20 @@ export default function Hero({ onOpenContact }) {
         {/* Hero Title */}
         <h1 className="hero-title">
           Architecting High-Impact <br />
-          <span className="hero-serif-italic">Data & AI Solutions</span> <br />
+          <span className="hero-serif-italic">AI Solutions, Cybersecurity, and Technology Solutions</span> <br />
           for your enterprise
         </h1>
 
         {/* Hero Subtitle */}
         <p className="hero-subtitle">
           Transforming complex data ecosystems into decisive competitive advantage.
-          Specialized in <strong>Data Analysis</strong>, <strong>Data Engineering</strong>,
-          <strong> AI/ML Engineering</strong>, and <strong>Enterprise Cybersecurity</strong>.
+          Specialized in <strong>AI/ML Engineering</strong>, <strong>Data Analytics and Science</strong>,
+          <strong> Data Engineering</strong>, <strong>Enterprise Cybersecurity, and compliance audits</strong>,
+          <strong> Security Enterprise Solutions</strong>.
         </p>
 
         {/* CTA Button Group */}
         <div className="hero-cta-group">
-          <div className="hero-btn-wrapper">
-            <button
-              className="btn-hero-primary"
-              onClick={onOpenContact}
-              id="hero-start-project-btn"
-            >
-              <span>Start a Project</span>
-              <ArrowRight size={18} className="btn-icon" />
-            </button>
-            <div className="btn-glow-aura"></div>
-          </div>
-
           <a href="#services" className="btn-hero-secondary">
             <span>Explore Services</span>
             <ChevronRight size={16} />

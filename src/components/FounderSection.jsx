@@ -27,18 +27,19 @@ function LinkedinIcon({ size = 16, className = '' }) {
   );
 }
 
-export default function FounderSection({ onOpenContact }) {
+export default function FounderSection() {
   const [activeFounder, setActiveFounder] = useState('gaurav');
 
   const founders = {
     gaurav: {
       name: 'Gaurav Trehan',
       initials: 'GT',
+      photo: '/gaurav.jpeg',
       role: 'Co-Founder & Head of Cybersecurity & Technology Programs',
-      location: 'Springfield, MA (Open to Relocation)',
+      location: 'East Coast US',
       email: 'gaurav@trehans.us',
-      phone: '+14133888789',
-      phoneDisplay: '(413) 388-8789',
+      phone: '+16177631112',
+      phoneDisplay: '(617)-763-1112',
       linkedin: 'mailto:gaurav@trehans.us',
       degree: 'B.S. in Computer Science (Cybersecurity Focus)',
       school: 'Cybersecurity & Computer Science',
@@ -47,9 +48,9 @@ export default function FounderSection({ onOpenContact }) {
       bodyBio: 'Proven track record leading enterprise cybersecurity at Columbia Bank, EY, Boston Globe Media, and IBM. Specialist in ISO 27001 programs, NIST incident response frameworks, DLP for 500k+ global users, GDPR/CCPA alignment, and executive risk governance.',
       certifications: [
         'ISO 27001 Lead Auditor',
-        'CISM (Certified Information Security Manager 2025)',
-        'CISSP (In Progress)',
-        'PMP (Project Management Professional - In Progress)'
+        'CISM (2027 — All pre-requirements completed, awaiting final cert test)',
+        'CISSP (2027 — All pre-requirements completed, awaiting final cert test)',
+        'PMP (2027 — All pre-requirements completed, awaiting final cert test)'
       ],
       coreTools: [
         'ISO 27001 Program Delivery',
@@ -60,12 +61,12 @@ export default function FounderSection({ onOpenContact }) {
         'Stakeholder & Budget Leadership',
         'Zero-Trust Architecture',
         'Executive Governance & Reporting'
-      ],
-      ctaText: 'Schedule Consultation with Gaurav'
+      ]
     },
     akshda: {
       name: 'Akshda Shandilya',
       initials: 'AS',
+      photo: '/akshda.png',
       role: 'Founder & Principal Data Architect',
       location: 'New York City Metropolitan Area',
       email: 'akshdashandilya@gmail.com',
@@ -93,8 +94,7 @@ export default function FounderSection({ onOpenContact }) {
         'Tableau & Power BI',
         'NLP & Deep Learning',
         'Financial Planning (FP&A)'
-      ],
-      ctaText: 'Schedule Consultation with Akshda'
+      ]
     }
   };
 
@@ -115,7 +115,9 @@ export default function FounderSection({ onOpenContact }) {
             className={`founder-tab-btn ${activeFounder === 'gaurav' ? 'active' : ''}`}
             onClick={() => setActiveFounder('gaurav')}
           >
-            <div className="tab-avatar-mini">GT</div>
+            <div className="tab-avatar-mini">
+              <img src={founders.gaurav.photo} alt={founders.gaurav.name} className="founder-avatar-img" />
+            </div>
             <div className="tab-info-text">
               <span className="tab-name">Gaurav Trehan</span>
               <span className="tab-role">Co-Founder • Cybersecurity & Programs</span>
@@ -126,7 +128,9 @@ export default function FounderSection({ onOpenContact }) {
             className={`founder-tab-btn ${activeFounder === 'akshda' ? 'active' : ''}`}
             onClick={() => setActiveFounder('akshda')}
           >
-            <div className="tab-avatar-mini">AS</div>
+            <div className="tab-avatar-mini">
+              <img src={founders.akshda.photo} alt={founders.akshda.name} className="founder-avatar-img" />
+            </div>
             <div className="tab-info-text">
               <span className="tab-name">Akshda Shandilya</span>
               <span className="tab-role">Founder • Data & AI Architecture</span>
@@ -139,7 +143,7 @@ export default function FounderSection({ onOpenContact }) {
           <div className="founder-profile-card">
             <div className="founder-avatar-wrap">
               <div className="founder-initials-badge">
-                <span>{current.initials}</span>
+                <img src={current.photo} alt={current.name} className="founder-avatar-img" />
               </div>
               <div className="founder-verified-indicator">
                 <CheckCircle size={18} className="verified-icon text-blue" />
@@ -188,14 +192,10 @@ export default function FounderSection({ onOpenContact }) {
                   <ExternalLink size={12} className="link-arrow" />
                 </a>
               ) : (
-                <a 
-                  href={`mailto:${current.email}?subject=Consultation%20Inquiry%20-%20Qantyrix`}
-                  className="btn-founder-contact linkedin"
-                  title="Direct Connect"
-                >
+                <div className="btn-founder-contact linkedin">
                   <ShieldCheck size={16} />
                   <span>ISO 27001 Lead Auditor</span>
-                </a>
+                </div>
               )}
             </div>
 
@@ -268,21 +268,6 @@ export default function FounderSection({ onOpenContact }) {
                   <span key={tIdx} className="tech-tag-pill">{tool}</span>
                 ))}
               </div>
-            </div>
-
-            {/* Founder CTA */}
-            <div className="founder-cta-row">
-              <button 
-                className="btn-schedule-session"
-                onClick={onOpenContact}
-                id="founder-schedule-btn"
-              >
-                <Calendar size={16} />
-                <span>{current.ctaText}</span>
-              </button>
-              <span className="consultation-note">
-                • Direct 45-min technical strategy & scoping session
-              </span>
             </div>
           </div>
         </div>

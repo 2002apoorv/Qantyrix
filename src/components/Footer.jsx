@@ -1,36 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ArrowUpRight, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  ShieldCheck, 
-  CheckCircle2,
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ShieldCheck,
   Sparkles
 } from 'lucide-react';
 
-function LinkedinIcon({ size = 15, className = '' }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect x="2" y="9" width="4" height="12" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-export default function Footer({ onOpenContact }) {
-  const [emailInput, setEmailInput] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (emailInput.trim()) {
-      setSubscribed(true);
-    }
-  };
-
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -38,36 +16,16 @@ export default function Footer({ onOpenContact }) {
   return (
     <footer className="site-footer">
       <div className="footer-container">
-        {/* Top CTA Row */}
-        <div className="footer-top-banner">
-          <div className="footer-banner-left">
-            <h3 className="footer-banner-title">
-              Ready to turn raw data into strategic intelligence?
-            </h3>
-            <p className="footer-banner-sub">
-              Book a direct scoping session with Gaurav Trehan, Akshda Shandilya, and our engineering leads.
-            </p>
-          </div>
-          <div className="footer-banner-right">
-            <button className="btn-footer-cta" onClick={onOpenContact}>
-              <span>Start Your Project</span>
-              <ArrowUpRight size={18} />
-            </button>
-          </div>
-        </div>
-
         {/* Multi-column grid */}
         <div className="footer-main-grid">
           {/* Column 1: Brand & Identity */}
           <div className="footer-col brand-col">
             <Link to="/" className="footer-brand" onClick={scrollToTop}>
-              <div className="logo-icon-wrapper small">
-                <span className="logo-letter">Q</span>
-              </div>
-              <div className="logo-text-group">
-                <span className="brand-name">Qantyrix</span>
-                <span className="brand-suffix">TECH LLC</span>
-              </div>
+              <img
+                src="/logo.jpeg"
+                alt="Qantyrix Tech LLC"
+                className="footer-logo-img"
+              />
             </Link>
 
             <p className="footer-mission-text">
@@ -93,12 +51,10 @@ export default function Footer({ onOpenContact }) {
             <ul className="footer-links-list">
               <li><Link to="/">Home</Link></li>
               <li><Link to="/services">Our Services</Link></li>
-              <li><a href="/#industries">Industries We Serve</a></li>
               <li><a href="/#techstack">Tech Stack & Tooling</a></li>
               <li><Link to="/about">About Qantyrix</Link></li>
               <li><Link to="/founder">Leadership & Co-Founders</Link></li>
               <li><Link to="/why-us">Why Choose Us</Link></li>
-              <li><Link to="/contact">Get in Touch</Link></li>
             </ul>
           </div>
 
@@ -106,18 +62,18 @@ export default function Footer({ onOpenContact }) {
           <div className="footer-col">
             <h4 className="footer-col-title">Practice Areas</h4>
             <ul className="footer-links-list">
-              <li><Link to="/services">Data Engineering & Pipelines</Link></li>
-              <li><Link to="/services">Agentic AI & LangGraph / GenAI</Link></li>
-              <li><Link to="/services">Snowflake & Databricks Warehousing</Link></li>
-              <li><Link to="/services">Financial Planning & Analysis (FP&A)</Link></li>
-              <li><Link to="/services">Enterprise Cybersecurity & ISO 27001</Link></li>
-              <li><Link to="/services">Prompt Engineering & NLP</Link></li>
+              <li><Link to="/services">AI</Link></li>
+              <li><Link to="/services">Cybersecurity</Link></li>
+              <li><Link to="/services">Data Engineering</Link></li>
+              <li><Link to="/services">Data Science</Link></li>
+              <li><Link to="/services">Data Analytics</Link></li>
+              <li><Link to="/services">Information Security</Link></li>
             </ul>
           </div>
 
-          {/* Column 4: Contact & Newsletter */}
+          {/* Column 4: Direct Leadership Contact Info */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Direct Leadership Contact</h4>
+            <h4 className="footer-col-title">Leadership</h4>
             <div className="footer-contact-items">
               <div className="footer-founder-contact-card">
                 <span className="contact-founder-label">Cybersecurity & Programs:</span>
@@ -125,9 +81,9 @@ export default function Footer({ onOpenContact }) {
                   <Mail size={14} className="text-blue" />
                   <span>gaurav@trehans.us</span>
                 </a>
-                <a href="tel:+14133888789" className="f-contact-link">
+                <a href="tel:+16177631112" className="f-contact-link">
                   <Phone size={14} className="text-blue" />
-                  <span>+1 (413) 388-8789</span>
+                  <span>(617)-763-1112</span>
                 </a>
               </div>
 
@@ -145,32 +101,8 @@ export default function Footer({ onOpenContact }) {
 
               <div className="f-contact-link">
                 <MapPin size={14} className="text-blue" />
-                <span>Springfield, MA & NYC Metropolitan Area</span>
+                <span>East Coast US & NYC Metropolitan Area</span>
               </div>
-            </div>
-
-            {/* Newsletter */}
-            <div className="footer-newsletter-wrap">
-              <span className="newsletter-label">Subscribe to Tech Insights</span>
-              {subscribed ? (
-                <div className="newsletter-success">
-                  <CheckCircle2 size={16} className="text-green" />
-                  <span>Subscribed! Check your inbox soon.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="newsletter-form">
-                  <input
-                    type="email"
-                    required
-                    placeholder="Enter work email"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                  />
-                  <button type="submit" aria-label="Subscribe">
-                    <ArrowUpRight size={16} />
-                  </button>
-                </form>
-              )}
             </div>
           </div>
         </div>

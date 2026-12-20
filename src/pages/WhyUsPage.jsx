@@ -15,7 +15,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 
-export default function WhyUsPage({ onOpenContact }) {
+export default function WhyUsPage() {
   const [activeFaq, setActiveFaq] = useState(null);
   const [cloudSpend, setCloudSpend] = useState(15000);
 
@@ -261,20 +261,6 @@ export default function WhyUsPage({ onOpenContact }) {
                 );
               })}
             </div>
-          </div>
-
-          {/* CTA Banner */}
-          <div className="page-cta-banner">
-            <div className="cta-banner-content">
-              <h3 className="cta-banner-title">Experience senior engineering on your next sprint</h3>
-              <p className="cta-banner-desc">
-                Book a confidential scoping consultation to discuss architecture, timelines, and deliverables.
-              </p>
-            </div>
-            <button className="btn-banner-action" onClick={onOpenContact}>
-              <span>Start Your Project</span>
-              <ArrowRight size={16} />
-            </button>
           </div>
         </div>
       </section>

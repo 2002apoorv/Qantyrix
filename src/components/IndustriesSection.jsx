@@ -1,21 +1,26 @@
 import React, { useState } from 'react';
-import { 
-  HeartPulse, 
-  Truck, 
-  ShoppingBag, 
-  Landmark, 
-  TrendingUp, 
-  Radio, 
-  Tv, 
-  ArrowRight, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Database, 
-  Cpu, 
-  Sparkles 
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Cloud,
+  Factory,
+  FlaskConical,
+  HeartPulse,
+  Landmark,
+  Navigation,
+  Radio,
+  Scale,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  TrendingUp,
+  Truck,
+  Tv,
+  Zap
 } from 'lucide-react';
 
-export default function IndustriesSection({ onOpenContact }) {
+export default function IndustriesSection() {
   const [selectedIndustry, setSelectedIndustry] = useState(0);
 
   const industries = [
@@ -50,7 +55,7 @@ export default function IndustriesSection({ onOpenContact }) {
         'Multi-tier supplier telemetry ingestion with Apache NiFi & Kafka',
         'AI-driven demand forecasting and safety stock optimization',
         'Real-time GPS fleet tracking and dynamic route re-calculation',
-        'Cold chain temperature telemetry monitoring with instant alerting',
+        'Third-party vendor access controls and data integrity safeguards',
         'Automated bill of lading (BOL) parsing with custom OCR/NLP'
       ],
       metrics: [
@@ -69,9 +74,9 @@ export default function IndustriesSection({ onOpenContact }) {
       capabilities: [
         'Real-time omnichannel inventory synchronization across warehouse and POS',
         'Personalized recommendation models with sub-40ms inference latency',
+        'Customer privacy governance (GDPR/CCPA) and least-privilege access',
         'Customer lifetime value (LTV) and predictive churn scoring',
-        'Basket analysis and dynamic algorithmic markdown pricing',
-        'Cart abandonment sequence automation and event tracking'
+        'Basket analysis and dynamic algorithmic markdown pricing'
       ],
       metrics: [
         { label: 'Conversion Lift', value: '+22.4%' },
@@ -87,15 +92,13 @@ export default function IndustriesSection({ onOpenContact }) {
       badge: 'ISO 27001 & SOC2',
       desc: 'Led by cybersecurity program leaders from premier financial institutions, we harden banking infrastructure, automate fraud detection, and guarantee strict regulatory compliance.',
       capabilities: [
-        'Real-time fraud scoring on high-concurrency payment streams',
-        'ISO 27001 Lead Auditor alignment and SOC2 Type II controls',
+        'ISO 27001 Lead Audit alignment and SOC2 Type II controls',
         'Anti-Money Laundering (AML) transaction monitoring pipelines',
         'Zero-trust database access and least-privilege IAM enforcement',
-        'Automated audit trails, penetration test mitigation, and compliance reporting'
+        'Automated audit trails and compliance reporting'
       ],
       metrics: [
         { label: 'Compliance Score', value: '100 / 100' },
-        { label: 'Fraud Catch Rate', value: '99.4%' },
         { label: 'Security Breaches', value: '0' }
       ]
     },
@@ -110,8 +113,8 @@ export default function IndustriesSection({ onOpenContact }) {
         'Financial Planning and Analysis (FP&A) automation with Tableau & Power BI',
         'Dynamic scenario forecasting: cash flow, revenue run-rate, and burn rate',
         'High-frequency market data ingestion and time-series variance analysis',
-        'Automated month-end P&L reconciliation and variance anomaly alerts',
-        'Secure multi-entity financial consolidation across international subsidiaries'
+        'Encrypted financial data pipelines and strict access controls',
+        'Automated month-end P&L reconciliation and variance anomaly alerts'
       ],
       metrics: [
         { label: 'Close Cycle Time', value: '-65%' },
@@ -122,7 +125,7 @@ export default function IndustriesSection({ onOpenContact }) {
     {
       id: 'telecom',
       name: 'Telecom',
-      headline: 'Petabyte-Scale Network Telemetry, 5G Analytics & SLA Defense',
+      headline: 'Petabyte-Scale Network Telemetry & 5G Analytics',
       icon: Radio,
       badge: '5G High Throughput',
       desc: 'Ingesting billions of network events per day to diagnose latency bottlenecks, predict cell tower maintenance needs, and preserve subscriber loyalty.',
@@ -130,7 +133,7 @@ export default function IndustriesSection({ onOpenContact }) {
         'High-throughput network probe telemetry ingestion with Snowflake & BigQuery',
         'Cell tower traffic congestion detection and dynamic load redistribution',
         'Subscriber churn risk prediction based on call drop and latency signals',
-        'SLA breach alerting and root-cause packet drop diagnosis',
+        'Infrastructure hardening, IAM policies, and 24/7 incident response readiness',
         'Edge AI inferencing for real-time bandwidth prioritization'
       ],
       metrics: [
@@ -150,13 +153,132 @@ export default function IndustriesSection({ onOpenContact }) {
         'Real-time reader/viewer engagement analytics and content heatmaps',
         'Enterprise Data Loss Prevention (DLP) protecting proprietary assets',
         'Programmatic advertising yield attribution and CPM optimization models',
-        'Multi-platform streaming telemetry aggregation (mobile, web, CTV)',
         'Content recommendation algorithms driving session duration'
       ],
       metrics: [
         { label: 'Engagement Lift', value: '+31%' },
         { label: 'Users Protected', value: '500K+' },
         { label: 'Ad Yield Gain', value: '+19.5%' }
+      ]
+    },
+    {
+      id: 'insurance-fintech',
+      name: 'Insurance & FinTech',
+      headline: 'Claims Anomaly Detection, Underwriting Models & Security Governance',
+      icon: ShieldCheck,
+      badge: 'Risk & Claims Intelligence',
+      desc: 'Combining predictive risk analytics, real-time transaction pipelines, and audit-ready security controls for modern insurers and FinTech platforms.',
+      capabilities: [
+        'Real-time payment, ledger, and claims event ingestion pipelines',
+        'Claims anomaly detection, fraud scoring, and underwriting risk models',
+        'SOC2 Type II, ISO 27001, GDPR, and CCPA readiness with Zero-Trust access',
+        'Policy and claim document intelligence using NLP and RAG retrieval',
+        'AES-256 encryption, DLP protection, and audit-ready data lineage'
+      ]
+    },
+    {
+      id: 'manufacturing-industrial',
+      name: 'Manufacturing & Industrial',
+      headline: 'Plant Telemetry, Predictive Maintenance & Cyber Hardening',
+      icon: Factory,
+      badge: 'Operational Resilience',
+      desc: 'Connecting factory floor sensors, ERP systems, and predictive models within security-hardened environments built for high availability.',
+      capabilities: [
+        'High-volume sensor, PLC telemetry, and ERP ingestion into cloud warehouses',
+        'Predictive maintenance, defect detection, and demand forecasting models',
+        'Zero-Trust segmentation, IAM controls, and NIST framework alignment',
+        'Automated downtime root-cause analysis and unit-cost variance tracking',
+        'Multi-region failover, disaster recovery, and 24/7 incident triage'
+      ]
+    },
+    {
+      id: 'enterprise-saas',
+      name: 'Enterprise SaaS & B2B Technology',
+      headline: 'Multi-Tenant Analytics, Agentic Workflows & Audit Readiness',
+      icon: Cloud,
+      badge: 'Cloud & AI Scale',
+      desc: 'Helping SaaS and B2B technology teams scale product telemetry, deploy AI agents, and meet enterprise security and compliance expectations.',
+      capabilities: [
+        'High-concurrency multi-tenant analytics pipelines and warehouse cost tuning',
+        'Enterprise RAG assistants, LangGraph agent workflows, and model evaluation',
+        'SOC2 Type II and ISO 27001 audit readiness with tenant isolation and RBAC',
+        'Product usage, retention, net revenue, and SaaS FP&A dashboards',
+        'Cloud security posture reviews and customer data privacy governance'
+      ]
+    },
+    {
+      id: 'life-sciences',
+      name: 'Life Sciences, Biotech & Pharmaceuticals',
+      headline: 'Trial Data Integration, Biomedical NLP & Regulatory Compliance',
+      icon: FlaskConical,
+      badge: 'Clinical & Research Rigor',
+      desc: 'Engineering compliant data pipelines, statistical/ML models, and document intelligence for life sciences, biotech, and pharmaceutical teams.',
+      capabilities: [
+        'Multi-source clinical, trial, and laboratory data integration with quality checks',
+        'Biomedical NLP, document parsing, and literature RAG search pipelines',
+        'HIPAA, HITECH, HITRUST, and audit-trail compliance enforcement',
+        'Statistical modeling, survival/cohort analysis, and outcome prediction',
+        'Role-based access governance and DLP protection for proprietary research'
+      ]
+    },
+    {
+      id: 'energy-utilities',
+      name: 'Energy & Utilities',
+      headline: 'Telemetry Streaming, Load Forecasting & Critical Security',
+      icon: Zap,
+      badge: 'Grid & Asset Reliability',
+      desc: 'Supporting energy and utility operators with high-throughput telemetry processing, forecasting models, and security-hardened infrastructure.',
+      capabilities: [
+        'High-frequency meter, grid, and asset telemetry streaming in cloud platforms',
+        'Load, demand, and price forecasting with equipment anomaly detection',
+        'NIST-aligned incident response, Zero-Trust access, and security audits',
+        'Operational SLA scorecards, outage analytics, and cost variance reporting',
+        'High-availability failover, disaster recovery, and 24/7 incident escalation'
+      ]
+    },
+    {
+      id: 'logistics-transportation',
+      name: 'Logistics & Transportation',
+      headline: 'Real-Time Tracking, Predictive Routing & Operational Visibility',
+      icon: Navigation,
+      badge: 'Fleet & Route Intelligence',
+      desc: 'Building real-time fleet tracking pipelines, ETA/route forecasting models, and security controls across logistics and transportation networks.',
+      capabilities: [
+        'Real-time GPS, shipment, and fleet event streaming across TMS and warehouses',
+        'Transit-time, ETA, route efficiency, and capacity forecasting models',
+        'Partner/vendor access controls, RBAC, and telemetry integrity safeguards',
+        'On-time SLA dashboards, cost-per-mile analytics, and fuel variance tracking',
+        'Automated delay alerts, exception handling, and resilient pipeline recovery'
+      ]
+    },
+    {
+      id: 'government-public-sector',
+      name: 'Government & Public Sector',
+      headline: 'Legacy System Modernization, AI Workflows & Governance',
+      icon: Building2,
+      badge: 'Compliance & Modernization',
+      desc: 'Helping public-sector and regulated organizations modernize legacy databases, streamline workflows with AI, and strengthen security governance.',
+      capabilities: [
+        'Legacy database and reporting modernization across secure cloud environments',
+        'Document search, records classification, and workflow automation agents',
+        'NIST framework alignment, Zero-Trust controls, and audit trail architecture',
+        'Program performance dashboards, anomaly detection, and KPI reporting',
+        'Threat modeling, vulnerability mitigation, and strict access governance'
+      ]
+    },
+    {
+      id: 'legal-professional-services',
+      name: 'Legal & Professional Services',
+      headline: 'Document Retrieval, Practice Analytics & Client Security',
+      icon: Scale,
+      badge: 'Confidential Intelligence',
+      desc: 'Helping legal and professional services firms turn unstructured documents and matter data into secure search, analytics, and governed workflows.',
+      capabilities: [
+        'Multi-source matter, billing, and document repositories with metadata governance',
+        'Enterprise RAG, semantic search, contract parsing (NLP), and intake agents',
+        'Client confidentiality via NDAs, AES-256 encryption, DLP, and RBAC',
+        'Utilization, realization, billing, and practice-level FP&A analytics',
+        'Compliance readiness (ISO 27001, SOC2, GDPR/CCPA) and access controls'
       ]
     }
   ];
@@ -181,15 +303,9 @@ export default function IndustriesSection({ onOpenContact }) {
               <span className="hero-serif-italic">mission-critical sectors</span>
             </h2>
             <p className="industries-subtext">
-              We bring deep vertical expertise, regulatory compliance (ISO 27001, HIPAA, GDPR), 
-              and production data architectures tailored to your sector’s unique challenges.
+              We bring deep vertical expertise, regulatory compliance (ISO 27001, SOC2, HIPAA, GDPR),
+              and production AI, data, and security architectures tailored to your sector’s unique challenges.
             </p>
-          </div>
-          <div className="industries-header-right">
-            <button className="btn-industry-consult" onClick={onOpenContact}>
-              <span>Discuss Your Industry Needs</span>
-              <ArrowRight size={16} />
-            </button>
           </div>
         </div>
 
@@ -236,30 +352,36 @@ export default function IndustriesSection({ onOpenContact }) {
                 ))}
               </ul>
             </div>
-
-            <div className="industry-card-action">
-              <button className="btn-industry-action" onClick={onOpenContact}>
-                <span>Deploy {current.name} Architecture</span>
-                <ArrowRight size={15} />
-              </button>
-            </div>
           </div>
 
           <div className="industry-card-right">
             <div className="industry-metrics-deck">
               <div className="metrics-deck-header">
                 <Sparkles size={16} className="text-blue" />
-                <span>Verified Quantitative Benchmarks</span>
+                <span>{current.metrics ? 'Verified Quantitative Benchmarks' : 'Sector Focus & Readiness'}</span>
               </div>
 
-              <div className="metrics-cards-stack">
-                {current.metrics.map((m, mIdx) => (
-                  <div key={mIdx} className="industry-metric-box">
-                    <span className="metric-box-val">{m.value}</span>
-                    <span className="metric-box-label">{m.label}</span>
+              {current.metrics ? (
+                <div className="metrics-cards-stack">
+                  {current.metrics.map((m, mIdx) => (
+                    <div key={mIdx} className="industry-metric-box">
+                      <span className="metric-box-val">{m.value}</span>
+                      <span className="metric-box-label">{m.label}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="metrics-cards-stack">
+                  <div className="industry-metric-box">
+                    <span className="metric-box-label">Primary Focus</span>
+                    <span className="metric-box-val" style={{ fontSize: '16px', textAlign: 'right' }}>{current.badge}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="industry-metric-box">
+                    <span className="metric-box-label">Deliverables</span>
+                    <span className="metric-box-val" style={{ fontSize: '16px' }}>{current.capabilities.length} Core Pillars</span>
+                  </div>
+                </div>
+              )}
 
               <div className="industry-quote-box">
                 <ShieldCheck size={18} className="text-blue" />
@@ -271,14 +393,14 @@ export default function IndustriesSection({ onOpenContact }) {
           </div>
         </div>
 
-        {/* 7-Card Overview Grid */}
+        {/* 15-Card Overview Grid */}
         <div className="industries-quick-grid">
           {industries.map((ind, idx) => {
             const Icon = ind.icon;
             const isCurrent = selectedIndustry === idx;
             return (
-              <div 
-                key={ind.id} 
+              <div
+                key={ind.id}
                 className={`industry-mini-card ${isCurrent ? 'selected-card' : ''}`}
                 onClick={() => setSelectedIndustry(idx)}
               >
@@ -295,4 +417,3 @@ export default function IndustriesSection({ onOpenContact }) {
     </section>
   );
 }
-

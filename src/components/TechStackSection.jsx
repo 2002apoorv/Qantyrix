@@ -13,7 +13,7 @@ import {
   Layers
 } from 'lucide-react';
 
-export default function TechStackSection({ onOpenContact }) {
+export default function TechStackSection() {
   const [activeCategory, setActiveCategory] = useState('all');
 
   const categories = [
@@ -111,10 +111,6 @@ export default function TechStackSection({ onOpenContact }) {
               data warehousing across Snowflake, Databricks, AWS, and GCP.
             </p>
           </div>
-          <button className="btn-techstack-inquire" onClick={onOpenContact}>
-            <span>Request Custom Architecture</span>
-            <Sparkles size={16} />
-          </button>
         </div>
 
         {/* Category Pills Bar */}
@@ -157,9 +153,6 @@ export default function TechStackSection({ onOpenContact }) {
               <strong>Vendor-Neutral, Open Architecture:</strong> We never lock clients into proprietary black boxes. You retain 100% source code ownership and full cloud tenant governance.
             </div>
           </div>
-          <button className="btn-techstack-discuss" onClick={onOpenContact}>
-            <span>Audit Your Tech Stack</span>
-          </button>
         </div>
       </div>
     </section>

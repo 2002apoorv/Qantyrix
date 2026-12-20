@@ -30,7 +30,7 @@ function LinkedinIcon({ size = 16, className = '' }) {
   );
 }
 
-export default function FounderPage({ onOpenContact }) {
+export default function FounderPage() {
   const [selectedFounder, setSelectedFounder] = useState('all'); // 'all', 'gaurav', 'akshda'
 
   const foundersData = {
@@ -38,12 +38,13 @@ export default function FounderPage({ onOpenContact }) {
       id: 'gaurav',
       name: 'Gaurav Trehan',
       initials: 'GT',
+      photo: '/gaurav.jpeg',
       role: 'Co-Founder & Head of Cybersecurity & Technology Programs',
       tagline: 'Cybersecurity Program Leader & ISO 27001 Lead Auditor',
-      location: 'Springfield, MA (Open to Relocation)',
+      location: 'East Coast US',
       email: 'gaurav@trehans.us',
-      phone: '+14133888789',
-      phoneDisplay: '(413) 388-8789',
+      phone: '+16177631112',
+      phoneDisplay: '(617)-763-1112',
       linkedin: 'mailto:gaurav@trehans.us',
       summary: 'Program Manager with 10+ years of experience leading cybersecurity and technology initiatives. Expert in program delivery, stakeholder management, and compliance (ISO 27001, GDPR, CCPA). Proven ability to drive strategy, manage cross-functional teams, and deliver results at scale.',
       detailedBio: [
@@ -53,9 +54,9 @@ export default function FounderPage({ onOpenContact }) {
       ],
       certifications: [
         { title: 'ISO 27001 Lead Auditor', issuer: 'ISO / IEC' },
-        { title: 'CISM - Certified Information Security Manager (2025)', issuer: 'ISACA' },
-        { title: 'CISSP - Certified Information Systems Security Professional', issuer: '(ISC)² (In Progress)' },
-        { title: 'PMP - Project Management Professional', issuer: 'PMI (In Progress)' }
+        { title: 'CISM - Certified Information Security Manager (2027 — All pre-requirements completed, awaiting final cert test)', issuer: 'ISACA' },
+        { title: 'CISSP - Certified Information Systems Security Professional (2027 — All pre-requirements completed, awaiting final cert test)', issuer: '(ISC)²' },
+        { title: 'PMP - Project Management Professional (2027 — All pre-requirements completed, awaiting final cert test)', issuer: 'PMI' }
       ],
       education: [
         {
@@ -76,7 +77,7 @@ export default function FounderPage({ onOpenContact }) {
         {
           role: 'Sr. Manager, Cybersecurity Consulting',
           company: 'EY (Ernst & Young)',
-          period: '2022 – 2023',
+          period: '2022 – 2024',
           location: 'United States',
           desc: 'Directed client cybersecurity programs and delivery strategy. Led Agile program increments, improved delivery processes, and drove executive stakeholder alignment.'
         },
@@ -118,6 +119,7 @@ export default function FounderPage({ onOpenContact }) {
       id: 'akshda',
       name: 'Akshda Shandilya',
       initials: 'AS',
+      photo: '/akshda.png',
       role: 'Founder & Principal Data Architect',
       tagline: 'Lead Data Engineer & Certified AI Professional',
       location: 'New York City Metropolitan Area',
@@ -267,7 +269,7 @@ export default function FounderPage({ onOpenContact }) {
               <div className="founder-spotlight-hero">
                 <div className="spotlight-left-profile">
                   <div className="avatar-huge-wrap">
-                    <span className="avatar-huge-initials">{gaurav.initials}</span>
+                    <img src={gaurav.photo} alt={gaurav.name} className="avatar-huge-img" />
                     <span className="avatar-verified-badge" title="Verified Cybersecurity Leader">
                       <ShieldCheck size={24} className="text-blue" />
                     </span>
@@ -291,14 +293,10 @@ export default function FounderPage({ onOpenContact }) {
                       <Phone size={16} />
                       <span>{gaurav.phoneDisplay}</span>
                     </a>
-                    <a 
-                      href={`mailto:${gaurav.email}?subject=Executive%20Consultation%20with%20Gaurav%20Trehan`}
-                      className="btn-profile-reach linkedin"
-                    >
+                    <div className="btn-profile-reach linkedin">
                       <ShieldCheck size={16} />
                       <span>ISO 27001 Lead Auditor</span>
-                      <ExternalLink size={12} />
-                    </a>
+                    </div>
                   </div>
 
                   {/* Firm highlights */}
@@ -316,13 +314,6 @@ export default function FounderPage({ onOpenContact }) {
                   {gaurav.detailedBio.map((p, idx) => (
                     <p key={idx} className="summary-p">{p}</p>
                   ))}
-
-                  <div className="summary-action-row">
-                    <button className="btn-founder-book-session" onClick={onOpenContact}>
-                      <Calendar size={18} />
-                      <span>Schedule Consultation with Gaurav</span>
-                    </button>
-                  </div>
                 </div>
               </div>
 
@@ -432,7 +423,7 @@ export default function FounderPage({ onOpenContact }) {
               <div className="founder-spotlight-hero">
                 <div className="spotlight-left-profile">
                   <div className="avatar-huge-wrap">
-                    <span className="avatar-huge-initials">{akshda.initials}</span>
+                    <img src={akshda.photo} alt={akshda.name} className="avatar-huge-img" />
                     <span className="avatar-verified-badge" title="Verified Professional">
                       <CheckCircle2 size={24} className="text-blue" />
                     </span>
@@ -483,13 +474,6 @@ export default function FounderPage({ onOpenContact }) {
                   {akshda.detailedBio.map((p, idx) => (
                     <p key={idx} className="summary-p">{p}</p>
                   ))}
-
-                  <div className="summary-action-row">
-                    <button className="btn-founder-book-session" onClick={onOpenContact}>
-                      <Calendar size={18} />
-                      <span>Schedule Consultation with Akshda</span>
-                    </button>
-                  </div>
                 </div>
               </div>
 
@@ -587,20 +571,6 @@ export default function FounderPage({ onOpenContact }) {
               </div>
             </div>
           )}
-
-          {/* CTA Banner */}
-          <div className="page-cta-banner">
-            <div className="cta-banner-content">
-              <h3 className="cta-banner-title">Work directly with Gaurav Trehan & Akshda Shandilya</h3>
-              <p className="cta-banner-desc">
-                From enterprise ISO 27001 cybersecurity audits and risk governance to high-concurrency cloud data engineering and AI models, let’s architect your solution.
-              </p>
-            </div>
-            <button className="btn-banner-action" onClick={onOpenContact}>
-              <span>Start Your Project</span>
-              <ArrowRight size={16} />
-            </button>
-          </div>
         </div>
       </section>
     </div>

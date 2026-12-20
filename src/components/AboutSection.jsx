@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-export default function AboutSection({ onOpenContact }) {
+export default function AboutSection() {
   const stats = [
     {
       value: '250+',
@@ -16,8 +16,8 @@ export default function AboutSection({ onOpenContact }) {
       label: 'SAVED IN POTENTIAL CLOUD COMPUTE & TECHNICAL DEBT'
     },
     {
-      value: '12+',
-      label: 'YEARS OF COMBINED SPECIALIZED DATA & AI EXPERTISE'
+      value: '20+',
+      label: 'YEARS OF COMBINED SPECIALIZED DATA, AI, INFORMATION SECURITY, AND AUDIT AND COMPLIANCE EXPERTISE'
     }
   ];
 
@@ -32,28 +32,29 @@ export default function AboutSection({ onOpenContact }) {
 
         {/* Lead Headline */}
         <h2 className="about-main-headline">
-          We’re an enterprise data engineering & AI consultancy architecting 
-          expressive analytics, resilient data pipelines, and cyber-hardened systems. 
-          With a streamlined delivery process and battle-tested team, we turn raw 
-          complexity into decisive, lasting intelligence.
+          We are an AI, data, and cybersecurity consultancy architecting robust AI systems,
+          comprehensive analytics, resilient data pipelines, and cyber-hardened infrastructure—backed
+          by compliance and audit readiness. Through a disciplined delivery process and an experienced
+          team, we turn complex environments into decisive, lasting business intelligence.
         </h2>
 
         {/* Dual Support Columns */}
         <div className="about-columns-grid">
           <div className="about-col">
             <p className="about-paragraph">
-              With extensive hands-on experience in high-growth tech firms and Fortune 500 
-              collaborations, our team of senior data professionals specializes in tackling 
-              complex data extraction, ETL pipelines, machine learning models, and security 
-              compliance across hybrid cloud and multi-cloud environments.
+              With extensive hands-on experience in high-growth tech firms and Fortune 500
+              collaborations, our senior specialists tackle complex data extraction, ETL pipelines,
+              AI and machine learning models, zero-trust security architecture, and regulatory
+              compliance across hybrid and multi-cloud environments, Cyber Security Awareness
+              Programs, Security Architecture and hardening consulting, and Audit readiness.
             </p>
           </div>
           <div className="about-col">
             <p className="about-paragraph">
-              Beyond solving immediate bottlenecks, we architect data platforms with 
-              long-term scalability in mind. We help future-proof your digital assets for 
-              10X analytical growth, sub-second query performance, and effortless regulatory 
-              compliance.
+              Beyond solving immediate bottlenecks, we architect AI, data, and security frameworks
+              with long-term resilience in mind—helping future-proof your digital assets for 10X
+              analytical growth, sub-second query performance, zero-trust protection, and continuous
+              audit and regulatory compliance.
             </p>
           </div>
         </div>

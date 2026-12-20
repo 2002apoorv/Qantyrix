@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-export default function AboutPage({ onOpenContact }) {
+export default function AboutPage() {
   const stats = [
     { value: '250+', label: 'Successful Data Projects Completed', sub: 'Across enterprise and growth scaleups' },
     { value: '99.2%', label: 'Clients Achieve SLA Goals', sub: 'Sub-second queries & real-time sync' },
@@ -141,20 +141,6 @@ export default function AboutPage({ onOpenContact }) {
                 <span className="quote-author">— Gaurav Trehan & Akshda Shandilya, Co-Founders</span>
               </div>
             </div>
-          </div>
-
-          {/* CTA Banner */}
-          <div className="page-cta-banner">
-            <div className="cta-banner-content">
-              <h3 className="cta-banner-title">Let’s discuss your organization’s data roadmap</h3>
-              <p className="cta-banner-desc">
-                Book a direct strategy session to audit your current architecture or scope your next build.
-              </p>
-            </div>
-            <button className="btn-banner-action" onClick={onOpenContact}>
-              <span>Start Your Project</span>
-              <ArrowRight size={16} />
-            </button>
           </div>
         </div>
       </section>

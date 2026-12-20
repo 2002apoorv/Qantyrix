@@ -96,13 +96,13 @@ export default function ContactPage() {
                       </div>
                     </a>
 
-                    <a href="tel:+14133888789" className="direct-channel-item">
+                    <a href="tel:+16177631112" className="direct-channel-item">
                       <div className="channel-icon-circle">
                         <Phone size={16} className="text-blue" />
                       </div>
                       <div>
                         <span className="channel-label">Direct Phone</span>
-                        <strong className="channel-value">+1 (413) 388-8789</strong>
+                        <strong className="channel-value">(617)-763-1112</strong>
                       </div>
                     </a>
 
@@ -112,7 +112,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <span className="channel-label">Base</span>
-                        <strong className="channel-value">Springfield, MA</strong>
+                        <strong className="channel-value">East Coast US</strong>
                       </div>
                     </div>
                   </div>

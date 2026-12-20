@@ -9,35 +9,35 @@ import TechStackSection from '../components/TechStackSection';
 import WhyChooseUs from '../components/WhyChooseUs';
 import FounderSection from '../components/FounderSection';
 
-export default function HomePage({ onOpenContact }) {
+export default function HomePage() {
   return (
     <div className="home-page-container">
       {/* Hero Section with Headline & Mockup Cards */}
-      <Hero onOpenContact={onOpenContact} />
+      <Hero />
 
       {/* Enterprise Tech Ecosystem Logos */}
       <ClientTrust />
 
       {/* About Section with Big Typography & Metrics */}
-      <AboutSection onOpenContact={onOpenContact} />
+      <AboutSection />
 
       {/* Ambient Blue Banner */}
-      <OrangeBanner onOpenContact={onOpenContact} />
+      <OrangeBanner />
 
       {/* Interactive Services Section */}
-      <ServicesSection onOpenContact={onOpenContact} />
+      <ServicesSection />
 
       {/* Specialized Industries Section */}
-      <IndustriesSection onOpenContact={onOpenContact} />
+      <IndustriesSection />
 
       {/* Enterprise Tech Stack & Tooling Section */}
-      <TechStackSection onOpenContact={onOpenContact} />
+      <TechStackSection />
 
       {/* 6-Card Bento Grid: Why Choose Us */}
       <WhyChooseUs />
 
       {/* Leadership & Co-Founders Spotlight */}
-      <FounderSection onOpenContact={onOpenContact} />
+      <FounderSection />
     </div>
   );
 }
